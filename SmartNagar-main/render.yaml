@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: smartnagar
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && python3 -m pip install --no-cache-dir -r ml/image-requirements.txt && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
+      - key: NODE_ENV
+        value: production
+      - key: PYTHON_EXECUTABLE
+        value: python3
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"
+      - key: TF_NUM_INTRAOP_THREADS
+        value: "1"
+      - key: TF_NUM_INTEROP_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: SQLITE_DB_PATH
+        value: data/nagarvani.sqlite
+      - key: DEMO_CITIZEN_PASSWORD
+        sync: false
+      - key: DEMO_ROADS_PASSWORD
+        sync: false
+      - key: DEMO_SANITATION_PASSWORD
+        sync: false
+      - key: DEMO_ELECTRICITY_PASSWORD
+        sync: false
+      - key: DEMO_WATER_PASSWORD
+        sync: false
+      - key: DEMO_NIGAM_PASSWORD
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
